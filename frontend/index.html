@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Risk-Based Deployment Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .box {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin-right: 20px;
+            background: black;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h1>Dynamic Risk-Based Deployment Dashboard</h1>
+
+<button class="btn" onclick="runPipeline()">Run One Pipeline</button>
+<button class="btn" onclick="runMultiple()">Run 10 Pipelines</button>
+
+<div class="grid">
+    <div class="box">
+        <h3>Risk Score Trend</h3>
+        <canvas id="riskChart"></canvas>
+    </div>
+
+    <div class="box">
+        <h3>Deployment Decision Trend</h3>
+        <canvas id="decisionChart"></canvas>
+    </div>
+</div>
+
+<div class="box" style="margin-top: 30px;">
+    <h3>Pipeline Logs</h3>
+    <pre id="logs"></pre>
+</div>
+
+<script>
+let riskScores = [];
+let decisions = [];
+let logs = [];
+
+let riskChart = new Chart(document.getElementById("riskChart"), {
+    type: "line",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Risk Score",
+            data: [],
+        }]
+    }
+});
+
+let decisionChart = new Chart(document.getElementById("decisionChart"), {
+    type: "bar",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Decision",
+            data: [],
+        }]
+    }
+});
+
+async function runPipeline() {
+    let res = await fetch("http://127.0.0.1:8000/run_pipeline");
+    let data = await res.json();
+
+    riskScores.push(data.risk);
+    decisions.push(data.level);
+    logs.push(data);
+
+    updateCharts();
+    updateLogs();
+}
+
+async function runMultiple() {
+    for (let i = 0; i < 10; i++) {
+        await runPipeline();
+    }
+}
+
+function updateCharts() {
+    riskChart.data.labels = riskScores.map((_, i) => i + 1);
+    riskChart.data.datasets[0].data = riskScores;
+    riskChart.update();
+
+    decisionChart.data.labels = decisions.map((_, i) => "Run " + (i + 1));
+    decisionChart.data.datasets[0].data = decisions.map(d => d === "LOW" ? 1 : d === "MEDIUM" ? 2 : 3);
+    decisionChart.update();
+}
+
+function updateLogs() {
+    document.getElementById("logs").innerText = JSON.stringify(logs, null, 2);
+}
+</script>
+
+</body>
+</html>

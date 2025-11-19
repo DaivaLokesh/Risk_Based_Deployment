@@ -1,0 +1,125 @@
+.app {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  padding-bottom: 40px;
+}
+
+.title {
+  padding: 20px;
+  background: #4a90e2;
+  color: white;
+  margin: 0;
+  font-size: 28px;
+}
+
+.dashboard {
+  margin-top: 30px;
+}
+
+.run-btn {
+  padding: 12px 22px;
+  background: #4a90e2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px;
+}
+
+.metric-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.risk-container {
+  margin-top: 30px;
+}
+
+.risk-box {
+  padding: 20px;
+  color: white;
+  width: 300px;
+  margin: auto;
+  border-radius: 8px;
+}
+
+.low { background: green; }
+.medium { background: orange; }
+.high { background: red; }
+
+.pipeline-graph {
+  margin-top: 40px;
+}
+
+.bars {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.bar {
+  width: 80px;
+  background: #4caf50;
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 5px;
+  border-radius: 4px;
+}
+
+.bar.failed {
+  background: #e74c3c;
+}
+
+.decision-box {
+  margin-top: 40px;
+  padding: 20px;
+  background: #e8f0fe;
+  width: 40%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+}
+
+.decision {
+  font-size: 22px;
+  color: #333;
+}
+
+/* Make sure cards and JSON output show properly */
+.json-output {
+  margin: 20px auto;
+  background: #f3f3f3;
+  padding: 15px;
+  width: 80%;
+  text-align: left;
+  border-radius: 8px;
+  overflow-x: auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.json-output pre {
+  font-family: monospace;
+  font-size: 14px;
+  color: #333;
+}
+
+.metric-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 10px;
+}
+
